@@ -1,0 +1,142 @@
+﻿<Window x:Class="TKPIT.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TKPIT"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="500" Width="800" 
+        Background="#1a1a2e" >
+
+    <Window.Resources>
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#2a2a3e"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#32CD32"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="CaretBrush" Value="#32CD32"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Width" Value="300"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BorderBrush" Value="#FF4500"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#32CD32"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ModernButton" TargetType="Button">
+        <Setter Property="Background" Value="#32CD32"/>
+        <Setter Property="Foreground" Value="#1a1a2e"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Height" Value="50"/>
+        <Setter Property="Width" Value="190"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="25" 
+                                BorderThickness="0">
+                        <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#3CD83C"/>
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="1.05" ScaleY="1.05"/>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="0.98" ScaleY="0.98"/>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    </Window.Resources>
+
+    <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="250"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Заголовок игры -->
+            <TextBlock Grid.Row="0" Grid.ColumnSpan="2" Text="Стоимость проезда ЖД транспортом" 
+               FontSize="28" FontWeight="Bold" Foreground="#32CD32"
+               HorizontalAlignment="Center" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Column="0" Grid.Row="1" >
+            <WrapPanel Margin="0 20 0 0">
+                <TextBlock Width="250" Margin="10" Foreground="#32CD32" FontSize="20">
+                    Расстояние (км)
+                </TextBlock>
+                <TextBox Width="200" Margin="20 10 10 10" x:Name="Jorney" Style="{StaticResource ModernTextBox}">
+
+                </TextBox>
+            </WrapPanel>
+
+            <WrapPanel Margin="0 20 0 0">
+                <TextBlock Width="250" Margin="10" Foreground="#32CD32" FontSize="20">
+                    Количество билетов
+                </TextBlock>
+                <TextBox Width="200" Margin="20 10 10 10" x:Name="Ticket_Count" Style="{StaticResource ModernTextBox}">
+
+                </TextBox>
+            </WrapPanel>
+
+            <WrapPanel Margin="0 50 0 0"  Grid.Column="0" Grid.Row="1" >
+                <TextBlock Width="250" Margin="10" Foreground="#32CD32" FontSize="20" TextWrapping="WrapWithOverflow">
+                    Стоимость билетов  учётом комфортабельности
+                    
+                </TextBlock>
+                <TextBox Width="200" Margin="20 10 10 10" x:Name="TotalResult"  Style="{StaticResource ModernTextBox}" VerticalAlignment="Center" >
+
+                </TextBox>
+            </WrapPanel>
+
+            <Button HorizontalAlignment="Left" 
+                    Style="{StaticResource ModernButton}" 
+                    Margin="295 15 0 20" Click="Count_Button_Click"
+                    x:Name="Count_Button">
+                Вычислить
+            </Button>
+        </StackPanel>
+
+
+
+        <Border Grid.Row="1" Grid.Column="1" Background="#2a2a3e" 
+                CornerRadius="10" Margin="0,20,10,10" Padding="10" Height="200" VerticalAlignment="Top">
+                <StackPanel Margin="10">
+                <RadioButton GroupName="Options" Content="Плацкарт" Tag ="100" Foreground="#32CD32" FontSize="20" FontWeight="Bold" Margin="5"/>
+                <RadioButton GroupName="Options" Content="Купе" Tag ="110" Foreground="#32CD32" FontSize="20" FontWeight="Bold" Margin="5"/>
+                <RadioButton GroupName="Options" Content="Полулюкс" Tag ="120" Foreground="#32CD32" FontSize="20" FontWeight="Bold" Margin="5"/>
+                <RadioButton GroupName="Options" Content="Люкс" Tag ="130" Foreground="#32CD32" FontSize="20" FontWeight="Bold" Margin="5"/>
+                </StackPanel>
+        </Border>
+           
+            
+
+
+    </Grid>
+</Window>
